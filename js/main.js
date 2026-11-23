@@ -482,6 +482,71 @@
     return wrap.children.length ? wrap : null;
   }
 
+  /* ---------------------------- phone-only project "Read more" --- */
+  // On phones the description is clamped to one line (CSS); this toggles it.
+  var PHONE_MQ = window.matchMedia ? window.matchMedia("(max-width: 768px)") : null;
+  var projectMores = [];
+
+  function isPhone() { return !!(PHONE_MQ && PHONE_MQ.matches); }
+
+  function wireProjectMore(desc, btn) {
+    projectMores.push({ desc: desc, btn: btn });
+
+    btn.addEventListener("click", function () {
+      if (desc.classList.contains("is-expanded")) {
+        // collapse: start from the current pixel height so it can animate down
+        desc.style.maxHeight = desc.scrollHeight + "px";
+        void desc.offsetHeight;
+        desc.classList.remove("is-expanded");
+        desc.style.maxHeight = "";
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Read more";
+      } else {
+        desc.classList.add("is-expanded");
+        desc.style.maxHeight = prefersReduced ? "none" : desc.scrollHeight + "px";
+        btn.setAttribute("aria-expanded", "true");
+        btn.textContent = "Read less";
+      }
+    });
+
+    desc.addEventListener("transitionend", function (e) {
+      if (e.propertyName === "max-height" && desc.classList.contains("is-expanded")) {
+        desc.style.maxHeight = "none";
+      }
+    });
+  }
+
+  // Show the toggle only on phones, and only when the text is actually clamped.
+  function refreshProjectMores() {
+    var phone = isPhone();
+    projectMores.forEach(function (rec) {
+      var desc = rec.desc, btn = rec.btn;
+      if (!phone) {
+        btn.hidden = true;
+        desc.classList.remove("is-expanded", "is-clamped");
+        desc.style.maxHeight = "";
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "Read more";
+        return;
+      }
+      if (desc.classList.contains("is-expanded")) { btn.hidden = false; return; }
+      var overflows = desc.scrollHeight - desc.clientHeight > 2;
+      desc.classList.toggle("is-clamped", overflows);
+      btn.hidden = !overflows;
+    });
+  }
+
+  function initProjectMores() {
+    refreshProjectMores();
+    var raf = null;
+    window.addEventListener("resize", function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = null; refreshProjectMores(); });
+    }, { passive: true });
+    window.addEventListener("load", refreshProjectMores);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshProjectMores);
+  }
+
   function renderProject(project) {
     var article = el("article", "project reveal");
 
@@ -507,6 +572,13 @@
       var desc = el("p", "project__desc");
       desc.textContent = project.description;
       info.appendChild(desc);
+
+      // Phone-only "Read more" toggle (hidden on desktop via CSS)
+      var more = el("button", "project__more", { type: "button", "aria-expanded": "false" });
+      more.textContent = "Read more";
+      more.hidden = true;
+      info.appendChild(more);
+      wireProjectMore(desc, more);
     }
 
     // Achievements below the description, above skills
@@ -907,6 +979,7 @@
       renderExperience(DATA.experience);
     }
     render();
+    initProjectMores();
     initIntro();
     initScrollFX(); // after render so dynamically-built [data-parallax] titles are picked up
     initSmoothScroll();
