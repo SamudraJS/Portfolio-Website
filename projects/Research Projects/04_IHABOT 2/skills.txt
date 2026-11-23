@@ -1,6 +1,6 @@
+Mechanical system design
+Electrical power system
 Mobile Robotics
 Chassis Design
-Power Distribution
 Autodesk Fusion
-Embedded Systems
 Healthcare Robotics

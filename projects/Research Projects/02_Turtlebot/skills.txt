@@ -1,6 +1,7 @@
+Project lead
+Fund management
 Mechanism Design
 CFD Simulation
 ANSYS
 Webots
 Mujoco
-
