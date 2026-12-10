@@ -1,6 +1,7 @@
 Project lead
 CAD
 Mechanism Design
-Embedded C
-3D Printing
+FDM Print-in-place
+FEA simulation
+Robot simulation
 Control Systems

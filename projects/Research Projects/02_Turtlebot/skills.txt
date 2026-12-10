@@ -1,7 +1,11 @@
 Project lead
+Bio-inspired Robotics
 Fund management
 Mechanism Design
 CFD Simulation
+FEA Simulation
+Waterproofing electronics
+FDM & Resin printing
 ANSYS
 Webots
 Mujoco

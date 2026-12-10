@@ -1,7 +1,9 @@
 Project lead
+Quadcopter drone
 Bio-inspired Robotics
 Mechanism Design
+Structural optimization
 FEA Simulation
 MuJoCo
-Python
-UAV Systems
+Reinforcement Learning
+PID tuning

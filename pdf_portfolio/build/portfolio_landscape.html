@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Samudra Jit Saha — Portfolio (Landscape)</title>
+  <style>
+@font-face {
+  font-family: "Lexend";
+  src: url("fonts/Lexend-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("fonts/Lexend-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("fonts/Lexend-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+:root {
+  --bg-top: #1a1a1d;
+  --bg-mid: #141416;
+  --bg-bot: #0e0e10;
+  --bg: #151517;
+  --bg-elev: #1e1e21;
+  --bg-frame: #111113;
+  --text: #f0f0f0;
+  --text-soft: #aeaeb2;
+  --text-faint: #8e8e93;
+  --line: #2e2e32;
+  --line-strong: #45454a;
+  --accent: #f0f0f0;
+  --badge-bg: rgba(17, 17, 19, 0.84);
+  --badge-text: #f0f0f0;
+  --veil-top: rgba(14, 14, 16, 0.28);
+  --veil-bot: rgba(14, 14, 16, 0.62);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  position: relative;
+  width: 297mm;
+  height: 209.8mm;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  background:
+    radial-gradient(125% 85% at 50% -15%, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Running Header & Footer */
+.page__inner {
+  width: 100%;
+  height: 100%;
+  padding: 9.5mm 12mm 8.5mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.run-head {
+  flex: 0 0 8mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2mm;
+  margin-bottom: 4mm;
+  font-size: 7.2pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.run-head__brand {
+  color: var(--text-soft);
+  letter-spacing: 0.08em;
+}
+
+.run-foot {
+  flex: 0 0 6.5mm;
+  margin-top: auto;
+  padding-top: 2mm;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7.2pt;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.run-foot__link {
+  color: var(--text-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----------------------------------------------------------- Cover Page */
+.cover {
+  padding: 0;
+  justify-content: space-between;
+}
+
+.cover__hero {
+  position: relative;
+  width: 100%;
+  flex: 0 0 auto;
+  margin-top: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-frame);
+}
+
+.cover__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--veil-top) 0%,
+    rgba(0, 0, 0, 0) 42%,
+    var(--veil-bot) 100%
+  );
+}
+
+.cover__band-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3mm 14mm;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-elev);
+  font-size: 7.5pt;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.cover__content {
+  flex: 1 1 auto;
+  padding: 6mm 14mm 7mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 4mm;
+}
+
+.cover__top-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10mm;
+}
+
+.cover__pillars-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.cover__pillars-label {
+  margin: 0;
+  font-size: 7.2pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.cover__pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.5mm;
+}
+
+.cover__pillar {
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  padding: 3mm 3.8mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1mm;
+}
+
+.cover__pillar-num {
+  font-size: 6.9pt;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+}
+
+.cover__pillar-title {
+  font-size: 9.2pt;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.cover__pillar-desc {
+  font-size: 7.2pt;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+
+.cover__identity {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.cover__eyebrow {
+  margin: 0 0 1.8mm;
+  font-size: 8pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.cover__name {
+  margin: 0;
+  font-weight: 400;
+  font-size: 29pt;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.cover__tagline {
+  margin: 1.8mm 0 0;
+  font-size: 12pt;
+  color: var(--text-soft);
+  font-weight: 300;
+}
+
+.cover__rule {
+  width: 14mm;
+  height: 2px;
+  background: var(--text);
+  opacity: 0.45;
+  margin-top: 3.5mm;
+}
+
+.cover__summary {
+  margin: 3.5mm 0 0;
+  font-size: 8.3pt;
+  line-height: 1.48;
+  color: var(--text-soft);
+  max-width: 152mm;
+}
+
+.cover__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 3mm;
+  flex-shrink: 0;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5mm;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text);
+  padding: 1.7mm 3mm;
+  font-size: 7.8pt;
+  line-height: 1.2;
+}
+
+.pill__arrow {
+  opacity: 0.65;
+  font-size: 0.9em;
+}
+
+/* --------------------------------------------------- About & Experience */
+.intro-grid {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr; gap: 10mm;
+  align-items: stretch;
+}
+
+.intro-about {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 2mm;
+}
+
+.intro-about__eyebrow {
+  margin: 0 0 2mm;
+  font-size: 7.5pt;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.intro-about__name {
+  margin: 0;
+  font-size: 24pt;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.intro-about__tagline {
+  margin: 2mm 0 4.5mm;
+  font-size: 11pt;
+  color: var(--text-soft);
+  font-weight: 300;
+}
+
+.intro-about__bio {
+  margin: 0;
+  font-size: 8.7pt;
+  line-height: 1.62;
+  color: var(--text-soft);
+}
+
+.intro-about__foot {
+  margin-top: 5mm;
+  padding-top: 4mm;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5mm;
+}
+
+.intro-exp {
+  border-left: 1px solid var(--line); padding-left: 9mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-head {
+  margin: 0 0 4mm;
+  font-size: 8pt;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.exp-list {
+  display: flex;
+  flex-direction: column; gap: 4mm;
+}
+
+.exp-item {
+  position: relative;
+  padding-left: 4.5mm;
+}
+
+.exp-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.45mm;
+  width: 1.5mm;
+  height: 1.5mm;
+  background: var(--text-soft);
+}
+
+.exp-item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2mm;
+  flex-wrap: wrap;
+}
+
+.exp-item__name {
+  font-size: 9.2pt;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.exp-item__date {
+  font-size: 7.2pt;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-item__role {
+  font-size: 8pt;
+  color: var(--text-soft);
+  margin-top: 0.6mm;
+}
+
+.exp-item__desc {
+  margin: 1mm 0 0;
+  font-size: 7.6pt;
+  line-height: 1.45;
+  color: var(--text-faint);
+}
+
+/* ----------------------------------------------------- Table of Contents */
+.toc-header {
+  margin-bottom: 5mm;
+}
+
+.toc-eyebrow {
+  margin: 0 0 1.2mm;
+  font-size: 7.5pt;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.toc-title {
+  margin: 0;
+  font-size: 20pt;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.toc-grid {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6mm;
+  align-items: stretch;
+}
+
+.toc-col {
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  padding: 4.5mm 4.5mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-col__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 2.5mm;
+  margin-bottom: 3mm;
+  border-bottom: 1px solid var(--line);
+}
+
+.toc-col__num {
+  font-size: 7.2pt;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+}
+
+.toc-col__name {
+  font-size: 10.5pt;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4mm;
+}
+
+.toc-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2mm;
+  padding-bottom: 2mm;
+  border-bottom: 1px solid var(--line);
+  font-size: 8.1pt;
+}
+
+.toc-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.toc-row__left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.toc-row__title {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.toc-row__sub {
+  font-size: 7pt;
+  color: var(--text-faint);
+  margin-top: 0.3mm;
+}
+
+.toc-row__award {
+  color: var(--text-soft);
+  margin-left: 1mm;
+}
+
+.toc-row__page {
+  flex: 0 0 auto;
+  font-size: 7.8pt;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+  padding: 0.5mm 1.8mm;
+  background: var(--bg);
+}
+
+/* ------------------------------------------------------- Chapter Divider */
+.divider-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4mm 18mm;
+}
+
+.divider__num {
+  font-size: 8.5pt;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 3mm;
+}
+
+.divider__title {
+  margin: 0;
+  font-size: 30pt;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.divider__rule {
+  width: 12mm;
+  height: 2px;
+  background: var(--text);
+  opacity: 0.42;
+  margin: 4.5mm auto 7mm;
+}
+
+.divider__list {
+  width: 100%;
+  max-width: 190mm;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  text-align: left;
+  padding: 3.5mm 5mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr; gap: 2.5mm 8mm;
+}
+
+.divider__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2mm;
+  padding: 1.5mm 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 8.4pt;
+}
+
+.divider__item-title {
+  color: var(--text);
+}
+
+.divider__item-meta {
+  font-size: 7.3pt;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------- Project Layout */
+.proj-land {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 84mm minmax(0, 1fr);
+  gap: 7mm;
+  align-items: start;
+}
+
+.proj-land--topband {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5mm;
+}
+
+.proj-port {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+}
+
+.proj-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.proj-info--band {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 3.5mm;
+}
+
+.proj-kicker {
+  font-size: 6.9pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.5mm;
+}
+
+.proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+  flex-wrap: wrap;
+}
+
+.proj-title {
+  margin: 0;
+  font-size: 16.5pt;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.proj-company {
+  font-size: 7.8pt;
+  color: var(--text-faint);
+  line-height: 1.3;
+  margin-top: 1mm;
+}
+
+.proj-desc {
+  margin: 3.2mm 0 3.5mm;
+  font-size: 8.2pt;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4mm;
+  margin-bottom: 2.8mm;
+}
+
+.tags-wrap:last-child {
+  margin-bottom: 0;
+}
+
+.tag {
+  font-size: 6.8pt;
+  line-height: 1.2;
+  padding: 1.1mm 2.1mm;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.tag--link {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.tag--award {
+  border: none;
+  background: none;
+  padding: 0.4mm 0;
+  font-size: 7.5pt;
+  color: var(--text);
+  margin-right: 3mm;
+}
+
+.tag--award::before {
+  content: "★";
+  margin-right: 1.2mm;
+  color: var(--text-soft);
+}
+
+.proj-cont-head {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2.2mm;
+  margin-bottom: 3.5mm;
+}
+
+.proj-cont-head__title {
+  margin: 0;
+  font-size: 13.5pt;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.proj-cont-head__sub {
+  font-size: 7.6pt;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------- Collage */
+.collage-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.collage-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3.2mm;
+  width: 100%;
+}
+
+.collage-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3mm;
+  width: 100%;
+}
+
+.tile {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+}
+
+.tile__frame {
+  position: relative;
+  width: 100%;
+  background: var(--bg-frame);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  overflow: hidden;
+}
+
+.tile__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tile__badge {
+  position: absolute;
+  top: 1.5mm;
+  right: 1.5mm;
+  padding: 0.65mm 1.5mm;
+  background: var(--badge-bg);
+  border: 1px solid var(--line-strong);
+  color: var(--badge-text);
+  font-size: 5.5pt;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.tile__caption {
+  margin-top: 1.1mm;
+  font-size: 6.2pt;
+  line-height: 1.24;
+  color: var(--text-soft);
+  text-align: left;
+  word-break: break-word;
+}
+
+.tile__num {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  margin-right: 1mm;
+}
+
+/* ---------------------------------------------------------- Contact Page */
+.contact-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10mm;
+}
+
+.contact-label {
+  margin: 0 0 3mm;
+  font-size: 8.2pt;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.contact-email {
+  font-size: 24pt;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  border-bottom: 1.5px solid var(--line-strong);
+  padding-bottom: 1.5mm;
+}
+
+.contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5mm;
+  margin-top: 8mm;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2mm;
+  padding: 2.6mm 4.6mm;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 8.8pt;
+}
+
+.contact-note {
+  margin: 8mm 0 0;
+  max-width: 130mm;
+  font-size: 8.2pt;
+  line-height: 1.55;
+  color: var(--text-faint);
+}
+
+.contact-credit {
+  margin: 8mm 0 0;
+  font-size: 8pt;
+  color: var(--text-faint);
+}
+</style>
+</head>
+<body>
+
+<section class="page cover" id="cover">
+  <div class="cover__hero">
+    <img class="cover__img" src="optimized/cover_opt.jpg" alt="Portfolio cover" />
+    <div class="cover__veil"></div>
+  </div>
+  <div class="cover__band-strip">
+    <span>Decipede &middot; MAIM Lab</span>
+    <span>Turtlebot &middot; Bio Dynamics Lab</span>
+    <span>Bat-Inspired Drone Perching</span>
+  </div>
+  
+  <div class="cover__content">
+    <div class="cover__top-row">
+      
+    <div class="cover__identity">
+      <p class="cover__eyebrow">Portfolio &middot; Selected Engineering Works</p>
+      <h1 class="cover__name">Samudra Jit Saha</h1>
+      <p class="cover__tagline">Robotics and Mechatronics Engineer</p>
+      <div class="cover__rule"></div>
+      <p class="cover__summary">
+        Engineering project lead and hardware builder driving multidisciplinary teams from
+        first-principles design to validated physical systems. Experienced in leading mechanical,
+        electrical, and research initiatives — spanning bio-inspired robotics, electric vehicles,
+        FEA/CFD &amp; physics simulation (ANSYS, MuJoCo), custom PCBs, reinforcement learning,
+        and DFM-ready product development.
+      </p>
+    </div>
+
+      
+    <div class="cover__meta">
+      <div class="pill-row">
+        <a class="pill" href="https://samudrajs.github.io/Portfolio-Website/">Web Portfolio <span class="pill__arrow">&#8599;</span></a>
+        <a class="pill" href="https://www.linkedin.com/in/samudra-jit-saha-406836277/">LinkedIn <span class="pill__arrow">&#8599;</span></a>
+        <a class="pill" href="https://www.instagram.com/samudrajs/">Instagram <span class="pill__arrow">&#8599;</span></a>
+        <a class="pill" href="mailto:samudragm404@gmail.com">samudragm404@gmail.com</a>
+      </div>
+    </div>
+
+    </div>
+    <div class="cover__pillars-wrap">  <p class="cover__pillars-label">Click to jump to category</p>  <div class="cover__pillars"><a class="cover__pillar" href="#cat-research-projects">  <span class="cover__pillar-num">01 &middot; 5 PROJECTS</span>  <span class="cover__pillar-title">Research Projects</span>  <span class="cover__pillar-desc">Decipede, Turtlebot, Bat-inspired Drone Perching, &amp; more</span></a><a class="cover__pillar" href="#cat-professional-projects">  <span class="cover__pillar-num">02 &middot; 4 PROJECTS</span>  <span class="cover__pillar-title">Professional Projects</span>  <span class="cover__pillar-desc">Hydra, XENO CERES, CSM - Connector for Swappable Modules, &amp; more</span></a><a class="cover__pillar" href="#cat-personal-projects">  <span class="cover__pillar-num">03 &middot; 9 PROJECTS</span>  <span class="cover__pillar-title">Personal Projects</span>  <span class="cover__pillar-desc">TOKIPANDA, ROS2 SLAM Mapping Robot, CAD Controller (3D Mouse), &amp; more</span></a></div></div>
+  </div>
+
+</section>
+
+<section class="page" id="about">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>About &amp; Experience</span>
+    </header>
+    <div class="page-body">
+      
+<div class="intro-grid">
+  <div class="intro-about">
+    <div>
+      <p class="intro-about__eyebrow">Profile &amp; Background</p>
+      <h2 class="intro-about__name">Samudra Jit Saha</h2>
+      <p class="intro-about__tagline">Robotics and Mechatronics Engineer</p>
+      <p class="intro-about__bio">When I started my undergraduate degree, I had one clear goal: I wanted to be able to build anything I could imagine, entirely from scratch. Taking an idea from a blank slate to a fully functioning prototype requires a solid mix of mechanical, electrical, and software engineering. So, I got started with all three. Over the last few years, I’ve worked on a wide range of personal, professional, and research projects: from modeling and fabricating mechanisms, designing custom PCBs to writing the control software. Through these hands-on experiences, I’ve reached a point where I can confidently design the mechanical systems, wire up the embedded systems, and write the code, even integrate AI, to bring a project to life. Now, can I build literally anything? Let&#x27;s be real, no. I&#x27;m far from understanding F1-level aerodynamics, and my materials knowledge isn&#x27;t getting us to Mars anytime soon. But I do have a strong engineering foundation and a genuine love for problem-solving. If there&#x27;s a skill I&#x27;m missing, I&#x27;ll learn it. If you can imagine it, I have the capability to figure it out and build it. This is a collection of some of the projects I&#x27;ve worked on throughout the years...</p>
+    </div>
+    <div class="intro-about__foot">
+      <div class="pill-row">
+        <a class="pill" href="mailto:samudragm404@gmail.com">Email <span class="pill__arrow">&#8599;</span></a>
+        <a class="pill" href="https://samudrajs.github.io/Portfolio-Website/">Web Portfolio <span class="pill__arrow">&#8599;</span></a>
+        <a class="pill" href="https://www.linkedin.com/in/samudra-jit-saha-406836277/">LinkedIn <span class="pill__arrow">&#8599;</span></a>
+        <a class="pill" href="https://www.instagram.com/samudrajs/">Instagram <span class="pill__arrow">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="intro-exp">
+    <h3 class="exp-head">Experience</h3>
+    <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-item__top">
+            <span class="exp-item__name">Hydra</span>
+            <span class="exp-item__date">Sep 2026 – Present</span>
+          </div>
+          <div class="exp-item__role">Head of Hardware Engineering · Dhaka</div>
+          <p class="exp-item__desc">Leading mechanical &amp; electrical engineering teams developing smart filtration hardware and connected bottles.</p>
+        </div>
+        
+        <div class="exp-item">
+          <div class="exp-item__top">
+            <span class="exp-item__name">XENO EV</span>
+            <span class="exp-item__date">Jan 2024 – Aug 2025</span>
+          </div>
+          <div class="exp-item__role">Mechatronics Design Engineer · Turin &amp; Dhaka</div>
+          <p class="exp-item__desc">Core engineering team designing full electric vehicles, modular swappable connectors, and automotive battery powertrains.</p>
+        </div>
+        
+        <div class="exp-item">
+          <div class="exp-item__top">
+            <span class="exp-item__name">Bio Dynamics Lab</span>
+            <span class="exp-item__date">Sep 2024 – Oct 2026</span>
+          </div>
+          <div class="exp-item__role">Founding Researcher · University of Dhaka</div>
+          <p class="exp-item__desc">Project lead researching bat-inspired UAV perching claw-leg mechanisms and turtle-inspired underwater robotics.</p>
+        </div>
+        
+        <div class="exp-item">
+          <div class="exp-item__top">
+            <span class="exp-item__name">Cortex AI</span>
+            <span class="exp-item__date">Feb 2024 – Present</span>
+          </div>
+          <div class="exp-item__role">Researcher · University of Dhaka</div>
+          <p class="exp-item__desc">Research across state-of-the-art artificial intelligence, machine learning, and bio-inspired robotic control systems.</p>
+        </div>
+        
+        <div class="exp-item">
+          <div class="exp-item__top">
+            <span class="exp-item__name">MAIM Lab</span>
+            <span class="exp-item__date">Nov 2024 – Mar 2025</span>
+          </div>
+          <div class="exp-item__role">Undergraduate Research Assistant · University of Dhaka</div>
+          <p class="exp-item__desc">Lead researcher on the Flexipede (Decipede) bio-inspired modular bipedal myriapod robot for rough terrain.</p>
+        </div>
+        
+        <div class="exp-item">
+          <div class="exp-item__top">
+            <span class="exp-item__name">Robotics Lab</span>
+            <span class="exp-item__date">Dec 2023 – Jul 2024</span>
+          </div>
+          <div class="exp-item__role">Undergraduate Research Assistant · University of Dhaka</div>
+          <p class="exp-item__desc">Led mechanical and electrical hardware development for IHABOT2 (Intelligent Hospital Assistant Robot 2).</p>
+        </div>
+        </div>
+  </div>
+</div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>02 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="toc">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Project Directory</span>
+    </header>
+    <div class="page-body">
+      
+<div class="toc-header">
+  <p class="toc-eyebrow">Index</p>
+  <h2 class="toc-title">Project Directory</h2>
+</div>
+<div class="toc-grid"><div class="toc-col">  <div class="toc-col__head">    <a class="toc-col__name" href="#cat-research-projects">Research Projects</a>    <span class="toc-col__num">01</span>  </div>  <div class="toc-list"><a class="toc-row" href="#proj-decipede">  <span class="toc-row__left">    <span class="toc-row__title">Decipede <span class="toc-row__award">&#9733;</span></span>    <span class="toc-row__sub">MAIM Lab · University of Dhaka</span>  </span>  <span class="toc-row__page">05&ndash;06</span></a><a class="toc-row" href="#proj-turtlebot">  <span class="toc-row__left">    <span class="toc-row__title">Turtlebot <span class="toc-row__award">&#9733;</span></span>    <span class="toc-row__sub">Bio Dynamics Lab · University of Dhaka</span>  </span>  <span class="toc-row__page">07&ndash;08</span></a><a class="toc-row" href="#proj-bat-inspired-drone-perching">  <span class="toc-row__left">    <span class="toc-row__title">Bat-inspired Drone Perching <span class="toc-row__award">&#9733;</span></span>    <span class="toc-row__sub">Bio Dynamics Lab · University of Dhaka</span>  </span>  <span class="toc-row__page">09&ndash;10</span></a><a class="toc-row" href="#proj-ihabot-2">  <span class="toc-row__left">    <span class="toc-row__title">IHABOT 2 <span class="toc-row__award">&#9733;</span></span>    <span class="toc-row__sub">Robotics Lab · University of Dhaka</span>  </span>  <span class="toc-row__page">11</span></a><a class="toc-row" href="#proj-composite-wrapping-on-steel-pipes">  <span class="toc-row__left">    <span class="toc-row__title">Composite wrapping on Steel pipes</span>    <span class="toc-row__sub">KFUPM · Saudi Arabia</span>  </span>  <span class="toc-row__page">12</span></a></div></div><div class="toc-col">  <div class="toc-col__head">    <a class="toc-col__name" href="#cat-professional-projects">Professional Projects</a>    <span class="toc-col__num">02</span>  </div>  <div class="toc-list"><a class="toc-row" href="#proj-hydra">  <span class="toc-row__left">    <span class="toc-row__title">Hydra</span>  </span>  <span class="toc-row__page">14</span></a><a class="toc-row" href="#proj-xeno-ceres">  <span class="toc-row__left">    <span class="toc-row__title">XENO CERES <span class="toc-row__award">&#9733;</span></span>    <span class="toc-row__sub">XENO EV</span>  </span>  <span class="toc-row__page">15&ndash;16</span></a><a class="toc-row" href="#proj-csm-connector-for-swappable-modules">  <span class="toc-row__left">    <span class="toc-row__title">CSM - Connector for Swappable Modules</span>    <span class="toc-row__sub">XENO EV</span>  </span>  <span class="toc-row__page">17</span></a><a class="toc-row" href="#proj-dot-matrix-display-for-evs">  <span class="toc-row__left">    <span class="toc-row__title">Dot Matrix Display for EVs</span>    <span class="toc-row__sub">XENO EV</span>  </span>  <span class="toc-row__page">18</span></a></div></div><div class="toc-col">  <div class="toc-col__head">    <a class="toc-col__name" href="#cat-personal-projects">Personal Projects</a>    <span class="toc-col__num">03</span>  </div>  <div class="toc-list"><a class="toc-row" href="#proj-tokipanda">  <span class="toc-row__left">    <span class="toc-row__title">TOKIPANDA</span>    <span class="toc-row__sub">Kidvive</span>  </span>  <span class="toc-row__page">20</span></a><a class="toc-row" href="#proj-ros2-slam-mapping-robot">  <span class="toc-row__left">    <span class="toc-row__title">ROS2 SLAM Mapping Robot</span>    <span class="toc-row__sub">Independent</span>  </span>  <span class="toc-row__page">21</span></a><a class="toc-row" href="#proj-cad-controller-3d-mouse">  <span class="toc-row__left">    <span class="toc-row__title">CAD Controller (3D Mouse)</span>    <span class="toc-row__sub">Independent</span>  </span>  <span class="toc-row__page">22</span></a><a class="toc-row" href="#proj-programmable-guitar-pedal">  <span class="toc-row__left">    <span class="toc-row__title">Programmable Guitar Pedal</span>    <span class="toc-row__sub">Independent</span>  </span>  <span class="toc-row__page">23</span></a><a class="toc-row" href="#proj-pocket-game-console">  <span class="toc-row__left">    <span class="toc-row__title">Pocket Game Console</span>    <span class="toc-row__sub">Independent</span>  </span>  <span class="toc-row__page">24</span></a><a class="toc-row" href="#proj-lfr-and-robo-soccer-bot">  <span class="toc-row__left">    <span class="toc-row__title">LFR and Robo-soccer bot</span>    <span class="toc-row__sub">Robotics Club · University of Dhaka</span>  </span>  <span class="toc-row__page">25</span></a><a class="toc-row" href="#proj-modular-air-purifier">  <span class="toc-row__left">    <span class="toc-row__title">Modular Air Purifier</span>    <span class="toc-row__sub">ARTHROTOS</span>  </span>  <span class="toc-row__page">26</span></a><a class="toc-row" href="#proj-custom-cam-toy">  <span class="toc-row__left">    <span class="toc-row__title">Custom CAM Toy</span>    <span class="toc-row__sub">Independent</span>  </span>  <span class="toc-row__page">27</span></a><a class="toc-row" href="#proj-and-more">  <span class="toc-row__left">    <span class="toc-row__title">And more</span>    <span class="toc-row__sub">Personal &amp; Academic</span>  </span>  <span class="toc-row__page">28&ndash;29</span></a></div></div></div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>03 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="cat-research-projects">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Research Projects</span>
+    </header>
+    <div class="page-body">
+      
+<div class="divider-wrap">
+  <div class="divider__num">Section 01</div>
+  <h2 class="divider__title">Research Projects</h2>
+  <div class="divider__rule"></div>
+  <div class="divider__list"><a class="divider__item" href="#proj-decipede">  <span class="divider__item-title">Decipede &#9733;</span>  <span class="divider__item-meta">    p.05–06  </span></a><a class="divider__item" href="#proj-turtlebot">  <span class="divider__item-title">Turtlebot &#9733;</span>  <span class="divider__item-meta">    p.07–08  </span></a><a class="divider__item" href="#proj-bat-inspired-drone-perching">  <span class="divider__item-title">Bat-inspired Drone Perching &#9733;</span>  <span class="divider__item-meta">    p.09–10  </span></a><a class="divider__item" href="#proj-ihabot-2">  <span class="divider__item-title">IHABOT 2 &#9733;</span>  <span class="divider__item-meta">    p.11  </span></a><a class="divider__item" href="#proj-composite-wrapping-on-steel-pipes">  <span class="divider__item-title">Composite wrapping on Steel pipes</span>  <span class="divider__item-meta">    p.12  </span></a></div>
+</div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>04 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-decipede">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Research Projects · Decipede</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Research Projects (1/2)</div>
+  <h2 class="proj-title">Decipede</h2>
+  <div class="proj-company">MAIM Lab · University of Dhaka</div>
+  <p class="proj-desc">A bio-inspired, modular myriapod robot built to traverse rough, unstructured terrain. Each identical segment couples drive and compliance, so the body conforms to obstacles while a single control policy scales across any number of legs. The work was published on Robotics (Q1) MDPI.</p>
+  <div class="tags-wrap"><a class="tag tag--link" href="https://www.youtube.com/watch?v=Z5v3K2po9FQ">Video &#8599;</a><a class="tag tag--link" href="https://doi.org/10.3390/robotics15070129">Paper &#8599;</a><a class="tag tag--link" href="https://samudrajs.github.io/Portfolio-Website/#research-projects">Working Demo &#8599;</a></div><div class="tags-wrap"><span class="tag tag--award">2nd Place, WICE 2026</span><span class="tag tag--award">4th Place, GRIC 2026</span></div><div class="tags-wrap"><span class="tag">Project lead</span><span class="tag">CAD</span><span class="tag">Mechanism Design</span><span class="tag">FDM Print-in-place</span><span class="tag">FEA simulation</span><span class="tag">Robot simulation</span><span class="tag">Control Systems</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 182.00mm;">  <div class="tile__frame" style="height: 102.38mm;">    <img class="tile__img" src="optimized/decipede_01.jpg" alt="Decipede traversing grassy terrain in field test" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>Decipede traversing grassy terrain in field test</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 55.32mm;">  <div class="tile__frame" style="height: 24.55mm;">    <img class="tile__img" src="optimized/decipede_02.jpg" alt="Ansys Rigid Dynamics multi-body gait animation" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Ansys Rigid Dynamics multi-body gait animation</figcaption></figure><figure class="tile" style="width: 47.22mm;">  <div class="tile__frame" style="height: 24.55mm;">    <img class="tile__img" src="optimized/decipede_03.jpg" alt="Internal transmission wireframe CAD with spur gear reduction" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Internal transmission wireframe CAD with spur gear reduction</figcaption></figure><figure class="tile" style="width: 43.68mm;">  <div class="tile__frame" style="height: 24.55mm;">    <img class="tile__img" src="optimized/decipede_04.jpg" alt="Webots dynamic simulation environment with Python gait controller" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Webots dynamic simulation environment with Python gait controller</figcaption></figure><figure class="tile" style="width: 26.78mm;">  <div class="tile__frame" style="height: 24.55mm;">    <img class="tile__img" src="optimized/decipede_05.jpg" alt="CAD assembly showing modular connector mechanism and turning geometry" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>CAD assembly showing modular connector mechanism and turning geometry</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>05 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-decipede-2">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Research Projects · Decipede (2/2)</span>
+    </header>
+    <div class="page-body">
+      
+<div class="proj-cont-head">
+  <h2 class="proj-cont-head__title">Decipede <span style="color:var(--text-faint); font-size:9pt;">&mdash; Visual Documentation (2/2)</span></h2>
+  <span class="proj-cont-head__sub">MAIM Lab · University of Dhaka</span>
+</div>
+<div class="collage-box" style="width: 273.00mm; height: 160.50mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 60.43mm;">  <div class="tile__frame" style="height: 50.91mm;">    <img class="tile__img" src="optimized/decipede_06.jpg" alt="Kinematic synthesis and trajectory locus of the single-DOF leg linkage" />      </div>  <figcaption class="tile__caption"><span class="tile__num">06</span>Kinematic synthesis and trajectory locus of the single-DOF leg linkage</figcaption></figure><figure class="tile" style="width: 105.77mm;">  <div class="tile__frame" style="height: 50.91mm;">    <img class="tile__img" src="optimized/decipede_07.jpg" alt="Ansys Rigid Dynamics total deformation simulation across three coupled modules" />      </div>  <figcaption class="tile__caption"><span class="tile__num">07</span>Ansys Rigid Dynamics total deformation simulation across three coupled modules</figcaption></figure><figure class="tile" style="width: 91.13mm;">  <div class="tile__frame" style="height: 50.91mm;">    <img class="tile__img" src="optimized/decipede_08.jpg" alt="Decipede traversing gravel and broken brick terrain" />      </div>  <figcaption class="tile__caption"><span class="tile__num">08</span>Decipede traversing gravel and broken brick terrain</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 69.44mm;">  <div class="tile__frame" style="height: 39.07mm;">    <img class="tile__img" src="optimized/decipede_09.jpg" alt="Close-up of Decipede navigating dense grass" />      </div>  <figcaption class="tile__caption"><span class="tile__num">09</span>Close-up of Decipede navigating dense grass</figcaption></figure><figure class="tile" style="width: 69.44mm;">  <div class="tile__frame" style="height: 39.07mm;">    <img class="tile__img" src="optimized/decipede_10.jpg" alt="Decipede modular robot walking across dry leaf litter" />      </div>  <figcaption class="tile__caption"><span class="tile__num">10</span>Decipede modular robot walking across dry leaf litter</figcaption></figure><figure class="tile" style="width: 79.23mm;">  <div class="tile__frame" style="height: 39.07mm;">    <img class="tile__img" src="optimized/decipede_11.jpg" alt="Kinematic joint hierarchy in robotics simulator" />      </div>  <figcaption class="tile__caption"><span class="tile__num">11</span>Kinematic joint hierarchy in robotics simulator</figcaption></figure><figure class="tile" style="width: 36.32mm;">  <div class="tile__frame" style="height: 39.07mm;">    <img class="tile__img" src="optimized/decipede_12.jpg" alt="3D printed modular segment prototype compared with CAD model" />      </div>  <figcaption class="tile__caption"><span class="tile__num">12</span>3D printed modular segment prototype compared with CAD model</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 68.54mm;">  <div class="tile__frame" style="height: 38.56mm;">    <img class="tile__img" src="optimized/decipede_13.jpg" alt="Uncoupled modular segments on workbench during electronics and wiring assembly" />      </div>  <figcaption class="tile__caption"><span class="tile__num">13</span>Uncoupled modular segments on workbench during electronics and wiring assembly</figcaption></figure><figure class="tile" style="width: 48.69mm;">  <div class="tile__frame" style="height: 38.56mm;">    <img class="tile__img" src="optimized/decipede_14.jpg" alt="Obstacle negotiation testing on stairs and rough surface blocks" />      </div>  <figcaption class="tile__caption"><span class="tile__num">14</span>Obstacle negotiation testing on stairs and rough surface blocks</figcaption></figure><figure class="tile" style="width: 81.95mm;">  <div class="tile__frame" style="height: 38.56mm;">    <img class="tile__img" src="optimized/decipede_15.jpg" alt="Substrate traversal benchmarks with velocity and power consumption scaling" />      </div>  <figcaption class="tile__caption"><span class="tile__num">15</span>Substrate traversal benchmarks with velocity and power consumption scaling</figcaption></figure><figure class="tile" style="width: 55.26mm;">  <div class="tile__frame" style="height: 38.56mm;">    <img class="tile__img" src="optimized/decipede_16.jpg" alt="Turning radius trajectory tracking and circular path fitting" />      </div>  <figcaption class="tile__caption"><span class="tile__num">16</span>Turning radius trajectory tracking and circular path fitting</figcaption></figure></div></div></div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>06 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-turtlebot">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Research Projects · Turtlebot</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Research Projects (1/2)</div>
+  <h2 class="proj-title">Turtlebot</h2>
+  <div class="proj-company">Bio Dynamics Lab · University of Dhaka</div>
+  <p class="proj-desc">A bio-inspired underwater swimming robot featuring a novel pectoral fin flapping mechanism operated by a minimal actuator design. Developed at the Bio Dynamics Lab through kinematic modeling, ANSYS CFD hydrodynamic drag optimization, MuJoCo underwater simulation, and real-world underwater swimming and load cell thrust validation tests. The main contribution and research of the project focuses on the frontier of underwater simulation.</p>
+  <div class="tags-wrap"><a class="tag tag--link" href="https://samudrajs.github.io/Portfolio-Website/#research-projects">Working Demo &#8599;</a></div><div class="tags-wrap"><span class="tag tag--award">1st Place, Robotronics Fest 2026</span></div><div class="tags-wrap"><span class="tag">Project lead</span><span class="tag">Bio-inspired Robotics</span><span class="tag">Fund management</span><span class="tag">Mechanism Design</span><span class="tag">CFD Simulation</span><span class="tag">FEA Simulation</span><span class="tag">Waterproofing electronics</span><span class="tag">FDM &amp; Resin printing</span><span class="tag">ANSYS</span><span class="tag">Webots</span><span class="tag">Mujoco</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 182.00mm;">  <div class="tile__frame" style="height: 95.73mm;">    <img class="tile__img" src="optimized/turtlebot_01.jpg" alt="TurtleBot bio-inspired swimming robot underwater in test pool" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>TurtleBot bio-inspired swimming robot underwater in test pool</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 45.45mm;">  <div class="tile__frame" style="height: 25.57mm;">    <img class="tile__img" src="optimized/turtlebot_02.jpg" alt="Turtlebot swimming trial in swimming pool" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Turtlebot swimming trial in swimming pool</figcaption></figure><figure class="tile" style="width: 45.44mm;">  <div class="tile__frame" style="height: 25.57mm;">    <img class="tile__img" src="optimized/turtlebot_03.jpg" alt="Transparent wireframe CAD assembly showing internal gear train and flipper linkage" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Transparent wireframe CAD assembly showing internal gear train and flipper linkage</figcaption></figure><figure class="tile" style="width: 42.06mm;">  <div class="tile__frame" style="height: 25.57mm;">    <img class="tile__img" src="optimized/turtlebot_04.jpg" alt="Turtlebot digital twin in MuJoCo with our novel underwater robot simulation framework" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Turtlebot digital twin in MuJoCo with our novel underwater robot simulation framework</figcaption></figure><figure class="tile" style="width: 40.05mm;">  <div class="tile__frame" style="height: 25.57mm;">    <img class="tile__img" src="optimized/turtlebot_05.jpg" alt="Internal electronics and drivetrain packaging with PS4 teleoperation controller" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>Internal electronics and drivetrain packaging with PS4 teleoperation controller</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>07 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-turtlebot-2">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Research Projects · Turtlebot (2/2)</span>
+    </header>
+    <div class="page-body">
+      
+<div class="proj-cont-head">
+  <h2 class="proj-cont-head__title">Turtlebot <span style="color:var(--text-faint); font-size:9pt;">&mdash; Visual Documentation (2/2)</span></h2>
+  <span class="proj-cont-head__sub">Bio Dynamics Lab · University of Dhaka</span>
+</div>
+<div class="collage-box" style="width: 273.00mm; height: 160.50mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 51.66mm;">  <div class="tile__frame" style="height: 48.51mm;">    <img class="tile__img" src="optimized/turtlebot_06.jpg" alt="Transparent dome head and sealed neck joint close-up" />      </div>  <figcaption class="tile__caption"><span class="tile__num">06</span>Transparent dome head and sealed neck joint close-up</figcaption></figure><figure class="tile" style="width: 92.10mm;">  <div class="tile__frame" style="height: 48.51mm;">    <img class="tile__img" src="optimized/turtlebot_07.jpg" alt="Turtlebot digital twin in Webots" />      </div>  <figcaption class="tile__caption"><span class="tile__num">07</span>Turtlebot digital twin in Webots</figcaption></figure><figure class="tile" style="width: 78.82mm;">  <div class="tile__frame" style="height: 48.51mm;">    <img class="tile__img" src="optimized/turtlebot_08.jpg" alt="CAD assembly and internal component layout in Autodesk Fusion" />      </div>  <figcaption class="tile__caption"><span class="tile__num">08</span>CAD assembly and internal component layout in Autodesk Fusion</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 65.26mm;">  <div class="tile__frame" style="height: 36.71mm;">    <img class="tile__img" src="optimized/turtlebot_09.jpg" alt="3D printing timelapse of the wings using PETG material" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">09</span>3D printing timelapse of the wings using PETG material</figcaption></figure><figure class="tile" style="width: 65.24mm;">  <div class="tile__frame" style="height: 36.71mm;">    <img class="tile__img" src="optimized/turtlebot_10.jpg" alt="CFD velocity streamlines on pectoral fin hydrofoil in Ansys" />      </div>  <figcaption class="tile__caption"><span class="tile__num">10</span>CFD velocity streamlines on pectoral fin hydrofoil in Ansys</figcaption></figure><figure class="tile" style="width: 92.08mm;">  <div class="tile__frame" style="height: 36.71mm;">    <img class="tile__img" src="optimized/turtlebot_11.jpg" alt="Ansys Static Structural total deformation FEA on carapace hull" />      </div>  <figcaption class="tile__caption"><span class="tile__num">11</span>Ansys Static Structural total deformation FEA on carapace hull</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 77.02mm;">  <div class="tile__frame" style="height: 43.33mm;">    <img class="tile__img" src="optimized/turtlebot_12.jpg" alt="Webots simulation vs indoor water tank thrust validation plots" />      </div>  <figcaption class="tile__caption"><span class="tile__num">12</span>Webots simulation vs indoor water tank thrust validation plots</figcaption></figure><figure class="tile" style="width: 57.52mm;">  <div class="tile__frame" style="height: 43.33mm;">    <img class="tile__img" src="optimized/turtlebot_13.jpg" alt="3D-printed lower hull shell on Elegoo build plate" />      </div>  <figcaption class="tile__caption"><span class="tile__num">13</span>3D-printed lower hull shell on Elegoo build plate</figcaption></figure><figure class="tile" style="width: 33.47mm;">  <div class="tile__frame" style="height: 43.33mm;">    <img class="tile__img" src="optimized/turtlebot_14.jpg" alt="UV curing of 3D-printed translucent dome head in Anycubic wash-and-cure station" />      </div>  <figcaption class="tile__caption"><span class="tile__num">14</span>UV curing of 3D-printed translucent dome head in Anycubic wash-and-cure station</figcaption></figure><figure class="tile" style="width: 52.08mm;">  <div class="tile__frame" style="height: 43.33mm;">    <img class="tile__img" src="optimized/turtlebot_15.jpg" alt="Flipper hydrofoil thrust measurement rig during water testing" />      </div>  <figcaption class="tile__caption"><span class="tile__num">15</span>Flipper hydrofoil thrust measurement rig during water testing</figcaption></figure></div></div></div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>08 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-bat-inspired-drone-perching">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Research Projects · Bat-inspired Drone Perching</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Research Projects (1/2)</div>
+  <h2 class="proj-title">Bat-inspired Drone Perching</h2>
+  <div class="proj-company">Bio Dynamics Lab · University of Dhaka</div>
+  <p class="proj-desc">A bio-inspired passive-locking, active-unlocking claw and leg perching mechanism for unmanned aerial vehicles (UAVs). Enables drones to securely grasp and hang from branches and cylindrical structures to conserve battery power during extended environmental sensing missions. Engineered with structural optimization FEA, MuJoCo dynamic simulation, and experimental tendon-driven claw hardware.</p>
+  <div class="tags-wrap"><a class="tag tag--link" href="https://samudrajs.github.io/Portfolio-Website/#research-projects">Working Demo &#8599;</a></div><div class="tags-wrap"><span class="tag tag--award">Undergraduate thesis</span></div><div class="tags-wrap"><span class="tag">Project lead</span><span class="tag">Quadcopter drone</span><span class="tag">Bio-inspired Robotics</span><span class="tag">Mechanism Design</span><span class="tag">Structural optimization</span><span class="tag">FEA Simulation</span><span class="tag">MuJoCo</span><span class="tag">Reinforcement Learning</span><span class="tag">PID tuning</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 182.00mm;">  <div class="tile__frame" style="height: 122.55mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_01.jpg" alt="Demonstration of perching in lab with rig" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>Demonstration of perching in lab with rig</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 84.32mm;">  <div class="tile__frame" style="height: 29.88mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_02.jpg" alt="Bat Claw-leg system trying to perch with manual control" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Bat Claw-leg system trying to perch with manual control</figcaption></figure><figure class="tile" style="width: 36.20mm;">  <div class="tile__frame" style="height: 29.88mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_03.jpg" alt="Bat claw-leg assembly digital twin in MuJoCo simulation environment" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Bat claw-leg assembly digital twin in MuJoCo simulation environment</figcaption></figure><figure class="tile" style="width: 55.47mm;">  <div class="tile__frame" style="height: 29.88mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_04.jpg" alt="The system assembled in lab" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>The system assembled in lab</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>09 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-bat-inspired-drone-perching-2">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Research Projects · Bat-inspired Drone Perching (2/2)</span>
+    </header>
+    <div class="page-body">
+      
+<div class="proj-cont-head">
+  <h2 class="proj-cont-head__title">Bat-inspired Drone Perching <span style="color:var(--text-faint); font-size:9pt;">&mdash; Visual Documentation (2/2)</span></h2>
+  <span class="proj-cont-head__sub">Bio Dynamics Lab · University of Dhaka</span>
+</div>
+<div class="collage-box" style="width: 273.00mm; height: 160.50mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 64.28mm;">  <div class="tile__frame" style="height: 41.74mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_05.jpg" alt="The bat-claw system at a perched state indoor" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>The bat-claw system at a perched state indoor</figcaption></figure><figure class="tile" style="width: 74.19mm;">  <div class="tile__frame" style="height: 41.74mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_06.jpg" alt="Manual grasping test of 3D-printed claw on cylindrical target" />      </div>  <figcaption class="tile__caption"><span class="tile__num">06</span>Manual grasping test of 3D-printed claw on cylindrical target</figcaption></figure><figure class="tile" style="width: 74.27mm;">  <div class="tile__frame" style="height: 41.74mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_07.jpg" alt="Some parts of the system being 3D printed on Creality K1 max" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">07</span>Some parts of the system being 3D printed on Creality K1 max</figcaption></figure><figure class="tile" style="width: 51.26mm;">  <div class="tile__frame" style="height: 41.74mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_08.jpg" alt="The drone system digital twin in MuJoCo being controlled by a Radiomaster controller" />      </div>  <figcaption class="tile__caption"><span class="tile__num">08</span>The drone system digital twin in MuJoCo being controlled by a Radiomaster controller</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 62.20mm;">  <div class="tile__frame" style="height: 24.96mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_09.jpg" alt="The claw design and development iterations" />      </div>  <figcaption class="tile__caption"><span class="tile__num">09</span>The claw design and development iterations</figcaption></figure><figure class="tile" style="width: 51.58mm;">  <div class="tile__frame" style="height: 24.96mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_10.jpg" alt="Leg design and development iterations" />      </div>  <figcaption class="tile__caption"><span class="tile__num">10</span>Leg design and development iterations</figcaption></figure><figure class="tile" style="width: 44.37mm;">  <div class="tile__frame" style="height: 24.96mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_11.jpg" alt="Drone-only assembly tuned and tested for baseline" />      </div>  <figcaption class="tile__caption"><span class="tile__num">11</span>Drone-only assembly tuned and tested for baseline</figcaption></figure><figure class="tile" style="width: 43.21mm;">  <div class="tile__frame" style="height: 24.96mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_12.jpg" alt="Grasp force and stability experiment" />      </div>  <figcaption class="tile__caption"><span class="tile__num">12</span>Grasp force and stability experiment</figcaption></figure><figure class="tile" style="width: 59.64mm;">  <div class="tile__frame" style="height: 24.96mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_13.jpg" alt="Leg structure deformation analysis after loading" />      </div>  <figcaption class="tile__caption"><span class="tile__num">13</span>Leg structure deformation analysis after loading</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 51.16mm;">  <div class="tile__frame" style="height: 24.97mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_14.jpg" alt="Leg topology optimization study" />      </div>  <figcaption class="tile__caption"><span class="tile__num">14</span>Leg topology optimization study</figcaption></figure><figure class="tile" style="width: 47.10mm;">  <div class="tile__frame" style="height: 24.97mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_15.jpg" alt="Manual perching trials in lab" />      </div>  <figcaption class="tile__caption"><span class="tile__num">15</span>Manual perching trials in lab</figcaption></figure><figure class="tile" style="width: 34.05mm;">  <div class="tile__frame" style="height: 24.97mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_16.jpg" alt="Perching workspace envelope and pointing analysis" />      </div>  <figcaption class="tile__caption"><span class="tile__num">16</span>Perching workspace envelope and pointing analysis</figcaption></figure><figure class="tile" style="width: 96.67mm;">  <div class="tile__frame" style="height: 24.97mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_17.jpg" alt="Reinforcement learning iteration diagnostics" />      </div>  <figcaption class="tile__caption"><span class="tile__num">17</span>Reinforcement learning iteration diagnostics</figcaption></figure><figure class="tile" style="width: 32.02mm;">  <div class="tile__frame" style="height: 24.97mm;">    <img class="tile__img" src="optimized/bat-inspired-drone-perching_18.jpg" alt="Reinforcement learning perching trajectory and contact force" />      </div>  <figcaption class="tile__caption"><span class="tile__num">18</span>Reinforcement learning perching trajectory and contact force</figcaption></figure></div></div></div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>10 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-ihabot-2">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Research Projects · IHABOT 2</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Research Projects</div>
+  <h2 class="proj-title">IHABOT 2</h2>
+  <div class="proj-company">Robotics Lab · University of Dhaka</div>
+  <p class="proj-desc">Mechanical architecture and power distribution design for IHABOT 2, an autonomous hospital assistant mobile robot designed for practical medical support. Features a modular internal frame, differential drive chassis, computing and sensor stack bays, and payload delivery compartments for medical supplies. As well as a 6DOF manipulator, stereo camera and LIDAR based autonomous navigation.</p>
+  <div class="tags-wrap"><a class="tag tag--link" href="https://samudrajs.github.io/Portfolio-Website/#research-projects">Working Demo &#8599;</a></div><div class="tags-wrap"><span class="tag tag--award">2nd Place, Robotronics Fest 2026</span></div><div class="tags-wrap"><span class="tag">Mechanical system design</span><span class="tag">Electrical power system</span><span class="tag">Mobile Robotics</span><span class="tag">Chassis Design</span><span class="tag">Autodesk Fusion</span><span class="tag">Healthcare Robotics</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 182.00mm;">  <div class="tile__frame" style="height: 102.38mm;">    <img class="tile__img" src="optimized/ihabot-2_01.jpg" alt="IHABOT2 demonstration and autonomous motion" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>IHABOT2 demonstration and autonomous motion</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 40.07mm;">  <div class="tile__frame" style="height: 26.71mm;">    <img class="tile__img" src="optimized/ihabot-2_02.jpg" alt="IHABOT 2 autonomous hospital delivery robot physical prototype in lab" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>IHABOT 2 autonomous hospital delivery robot physical prototype in lab</figcaption></figure><figure class="tile" style="width: 47.48mm;">  <div class="tile__frame" style="height: 26.71mm;">    <img class="tile__img" src="optimized/ihabot-2_03.jpg" alt="Annotated CAD model with sensor suite, 6-DOF robotic arm, and medicine dispenser" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Annotated CAD model with sensor suite, 6-DOF robotic arm, and medicine dispenser</figcaption></figure><figure class="tile" style="width: 42.73mm;">  <div class="tile__frame" style="height: 26.71mm;">    <img class="tile__img" src="optimized/ihabot-2_04.jpg" alt="Human scale and ergonomic comparison rendering" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Human scale and ergonomic comparison rendering</figcaption></figure><figure class="tile" style="width: 42.72mm;">  <div class="tile__frame" style="height: 26.71mm;">    <img class="tile__img" src="optimized/ihabot-2_05.jpg" alt="Mobile delivery unit docked alongside hospital workstation station" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>Mobile delivery unit docked alongside hospital workstation station</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>11 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-composite-wrapping-on-steel-pipes">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Research Projects · Composite wrapping on Steel pipes</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Research Projects</div>
+  <h2 class="proj-title">Composite wrapping on Steel pipes</h2>
+  <div class="proj-company">KFUPM · Saudi Arabia</div>
+  <p class="proj-desc">Finite element modeling and numerical investigation into the burst pressure enhancement of pressurized steel oil and gas pipelines using variable-angle composite overwraps. Evaluated multi-layer carbon fiber and glass fiber composites in ANSYS ACP (Pre) to determine optimal fiber orientation and hoop reinforcement under extreme pressure loading.</p>
+  <div class="tags-wrap"><a class="tag tag--link" href="https://ssmssjournal.com/index.php/jssmss/article/view/20/14">Paper &#8599;</a><a class="tag tag--link" href="https://samudrajs.github.io/Portfolio-Website/#research-projects">Working Demo &#8599;</a></div><div class="tags-wrap"><span class="tag">FEA Simulation</span><span class="tag">ANSYS ACP</span><span class="tag">Composite Materials</span><span class="tag">Static Structural</span><span class="tag">Pressure Vessel Analysis</span><span class="tag">Numerical Modeling</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 182.00mm;">  <div class="tile__frame" style="height: 73.80mm;">    <img class="tile__img" src="optimized/composite-wrapping-on-steel-pipes_01.jpg" alt="Steel pipe with composite wrapping in ANSYS Explicit Dynamics" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>Steel pipe with composite wrapping in ANSYS Explicit Dynamics</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 100.10mm;">  <div class="tile__frame" style="height: 40.59mm;">    <img class="tile__img" src="optimized/composite-wrapping-on-steel-pipes_02.jpg" alt="Steel pipe with composite wrapping withholding pressure" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Steel pipe with composite wrapping withholding pressure</figcaption></figure><figure class="tile" style="width: 78.90mm;">  <div class="tile__frame" style="height: 40.59mm;">    <img class="tile__img" src="optimized/composite-wrapping-on-steel-pipes_03.jpg" alt="Localized mesh refinement around pipe wall defect" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Localized mesh refinement around pipe wall defect</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 42.38mm;">  <div class="tile__frame" style="height: 22.85mm;">    <img class="tile__img" src="optimized/composite-wrapping-on-steel-pipes_04.jpg" alt="Ansys ACP helical fiber direction vectors on composite ply" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Ansys ACP helical fiber direction vectors on composite ply</figcaption></figure><figure class="tile" style="width: 55.72mm;">  <div class="tile__frame" style="height: 22.85mm;">    <img class="tile__img" src="optimized/composite-wrapping-on-steel-pipes_05.jpg" alt="Maximum principal stress concentration around internal pipe defect" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>Maximum principal stress concentration around internal pipe defect</figcaption></figure><figure class="tile" style="width: 37.53mm;">  <div class="tile__frame" style="height: 22.85mm;">    <img class="tile__img" src="optimized/composite-wrapping-on-steel-pipes_06.jpg" alt="Burst pressure variation with fiber wrapping angle across four composite laminates" />      </div>  <figcaption class="tile__caption"><span class="tile__num">06</span>Burst pressure variation with fiber wrapping angle across four composite laminates</figcaption></figure><figure class="tile" style="width: 37.36mm;">  <div class="tile__frame" style="height: 22.85mm;">    <img class="tile__img" src="optimized/composite-wrapping-on-steel-pipes_07.jpg" alt="Comparative burst pressure vs fiber wrapping angle performance across composite materials" />      </div>  <figcaption class="tile__caption"><span class="tile__num">07</span>Comparative burst pressure vs fiber wrapping angle performance across composite materials</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>12 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="cat-professional-projects">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Professional Projects</span>
+    </header>
+    <div class="page-body">
+      
+<div class="divider-wrap">
+  <div class="divider__num">Section 02</div>
+  <h2 class="divider__title">Professional Projects</h2>
+  <div class="divider__rule"></div>
+  <div class="divider__list"><a class="divider__item" href="#proj-hydra">  <span class="divider__item-title">Hydra</span>  <span class="divider__item-meta">    p.14  </span></a><a class="divider__item" href="#proj-xeno-ceres">  <span class="divider__item-title">XENO CERES &#9733;</span>  <span class="divider__item-meta">    p.15–16  </span></a><a class="divider__item" href="#proj-csm-connector-for-swappable-modules">  <span class="divider__item-title">CSM - Connector for Swappable Modules</span>  <span class="divider__item-meta">    p.17  </span></a><a class="divider__item" href="#proj-dot-matrix-display-for-evs">  <span class="divider__item-title">Dot Matrix Display for EVs</span>  <span class="divider__item-meta">    p.18  </span></a></div>
+</div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>13 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-hydra">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Professional Projects · Hydra</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Professional Projects</div>
+  <h2 class="proj-title">Hydra</h2>
+  
+  <p class="proj-desc">Leading a team of mechanical and electrical engineers as Head of Hardware Design to accomplish the launch of portable water filter based products. Initially worked to develop the mechanical connector for the portable filter and currently developing the smart bottle with app integration for proper hydration tracking.</p>
+  <div class="tags-wrap"><a class="tag tag--link" href="https://hydra-bd.com/">Website &#8599;</a></div><div class="tags-wrap"><span class="tag">Engineering management</span><span class="tag">Mechanical Engineering</span><span class="tag">Injection Molding</span><span class="tag">Electrical Engineering</span><span class="tag">PCB Designing</span><span class="tag">Product design</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 157.57mm;">  <div class="tile__frame" style="height: 98.43mm;">    <img class="tile__img" src="optimized/hydra_01.jpg" alt="Hydra bottle for on the go live water filtration, on our lab workbench" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>Hydra bottle for on the go live water filtration, on our lab workbench</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 42.28mm;">  <div class="tile__frame" style="height: 56.17mm;">    <img class="tile__img" src="optimized/hydra_02.jpg" alt="Development of Hydra-Smart, an IoT-based bottle tracking real-time water level and hydration of user throughout the day" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Development of Hydra-Smart, an IoT-based bottle tracking real-time water level and hydration of user throughout the day</figcaption></figure><figure class="tile" style="width: 54.49mm;">  <div class="tile__frame" style="height: 56.17mm;">    <img class="tile__img" src="optimized/hydra_03.jpg" alt="Hydra bottle on lab workbench" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Hydra bottle on lab workbench</figcaption></figure><figure class="tile" style="width: 55.61mm;">  <div class="tile__frame" style="height: 56.17mm;">    <img class="tile__img" src="optimized/hydra_04.jpg" alt="Iterations of the filter mechanical connector for injection molding. Development focused on manufacturability and user usability" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Iterations of the filter mechanical connector for injection molding. Development focused on manufacturability and user usability</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>14 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-xeno-ceres">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Professional Projects · XENO CERES</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Professional Projects (1/2)</div>
+  <h2 class="proj-title">XENO CERES</h2>
+  <div class="proj-company">XENO EV</div>
+  <p class="proj-desc">Industrial mechanical design and chassis manufacturing for the XENO CERES electric motorcycle. Developed aerodynamic body surfacing, structural tubular frame, component packaging, and oversaw prototype tooling and fabrication across facilities in Dhaka, Italy, and China.</p>
+  <div class="tags-wrap"><span class="tag tag--award">Red Dot Design Award 2026</span></div><div class="tags-wrap"><span class="tag">Mechanical design</span><span class="tag">Power system</span><span class="tag">Surface Modeling</span><span class="tag">Metal manufacturing</span><span class="tag">DFM / DFA</span><span class="tag">Product Prototyping</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 182.00mm;">  <div class="tile__frame" style="height: 116.24mm;">    <img class="tile__img" src="optimized/xeno-ceres_01.jpg" alt="CERES camo-wrapped Prototype at the announcement ceremony and MoU signing" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>CERES camo-wrapped Prototype at the announcement ceremony and MoU signing</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 56.96mm;">  <div class="tile__frame" style="height: 32.04mm;">    <img class="tile__img" src="optimized/xeno-ceres_02.jpg" alt="XENO CERES electric scooter concept side profile render - Red Dot Winner" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>XENO CERES electric scooter concept side profile render - Red Dot Winner</figcaption></figure><figure class="tile" style="width: 55.79mm;">  <div class="tile__frame" style="height: 32.04mm;">    <img class="tile__img" src="optimized/xeno-ceres_03.jpg" alt="Front concept render with animated battery status display and LED lightbar" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Front concept render with animated battery status display and LED lightbar</figcaption></figure><figure class="tile" style="width: 24.11mm;">  <div class="tile__frame" style="height: 32.04mm;">    <img class="tile__img" src="optimized/xeno-ceres_04.jpg" alt="The core XENO team with the EV prototype" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>The core XENO team with the EV prototype</figcaption></figure><figure class="tile" style="width: 36.13mm;">  <div class="tile__frame" style="height: 32.04mm;">    <img class="tile__img" src="optimized/xeno-ceres_05.jpg" alt="One third scale physical prototype scooter on exhibition stand" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>One third scale physical prototype scooter on exhibition stand</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>15 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-xeno-ceres-2">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Professional Projects · XENO CERES (2/2)</span>
+    </header>
+    <div class="page-body">
+      
+<div class="proj-cont-head">
+  <h2 class="proj-cont-head__title">XENO CERES <span style="color:var(--text-faint); font-size:9pt;">&mdash; Visual Documentation (2/2)</span></h2>
+  <span class="proj-cont-head__sub">XENO EV</span>
+</div>
+<div class="collage-box" style="width: 273.00mm; height: 160.50mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 75.64mm;">  <div class="tile__frame" style="height: 48.24mm;">    <img class="tile__img" src="optimized/xeno-ceres_06.jpg" alt="Tubular chassis frame CAD with segment joints and tube miters" />      </div>  <figcaption class="tile__caption"><span class="tile__num">06</span>Tubular chassis frame CAD with segment joints and tube miters</figcaption></figure><figure class="tile" style="width: 35.75mm;">  <div class="tile__frame" style="height: 48.24mm;">    <img class="tile__img" src="optimized/xeno-ceres_07.jpg" alt="Curvature and surface wireframe CAD analysis of front cowl and wheel" />      </div>  <figcaption class="tile__caption"><span class="tile__num">07</span>Curvature and surface wireframe CAD analysis of front cowl and wheel</figcaption></figure><figure class="tile" style="width: 79.17mm;">  <div class="tile__frame" style="height: 48.24mm;">    <img class="tile__img" src="optimized/xeno-ceres_08.jpg" alt="Internal cowl mounting assembly with red tubular support stay bracket" />      </div>  <figcaption class="tile__caption"><span class="tile__num">08</span>Internal cowl mounting assembly with red tubular support stay bracket</figcaption></figure><figure class="tile" style="width: 73.43mm;">  <div class="tile__frame" style="height: 48.24mm;">    <img class="tile__img" src="optimized/xeno-ceres_09.jpg" alt="Lithium-ion battery pack CAD assembly with cell spacers, busbars, and dual-fan smart BMS" />      </div>  <figcaption class="tile__caption"><span class="tile__num">09</span>Lithium-ion battery pack CAD assembly with cell spacers, busbars, and dual-fan smart BMS</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 69.69mm;">  <div class="tile__frame" style="height: 52.27mm;">    <img class="tile__img" src="optimized/xeno-ceres_10.jpg" alt="Top view of 3D-printed lower body fairing prototype section" />      </div>  <figcaption class="tile__caption"><span class="tile__num">10</span>Top view of 3D-printed lower body fairing prototype section</figcaption></figure><figure class="tile" style="width: 69.69mm;">  <div class="tile__frame" style="height: 52.27mm;">    <img class="tile__img" src="optimized/xeno-ceres_11.jpg" alt="3D-printed red PLA fairing prototype panel on workbench" />      </div>  <figcaption class="tile__caption"><span class="tile__num">11</span>3D-printed red PLA fairing prototype panel on workbench</figcaption></figure><figure class="tile" style="width: 65.28mm;">  <div class="tile__frame" style="height: 52.27mm;">    <img class="tile__img" src="optimized/xeno-ceres_12.jpg" alt="Design lead presenting interactive headlight display to visitors at Milan Design Week" />      </div>  <figcaption class="tile__caption"><span class="tile__num">12</span>Design lead presenting interactive headlight display to visitors at Milan Design Week</figcaption></figure><figure class="tile" style="width: 59.35mm;">  <div class="tile__frame" style="height: 52.27mm;">    <img class="tile__img" src="optimized/xeno-ceres_13.jpg" alt="Visitors exploring design concept posters and prototype hardware" />      </div>  <figcaption class="tile__caption"><span class="tile__num">13</span>Visitors exploring design concept posters and prototype hardware</figcaption></figure></div></div></div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>16 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-csm-connector-for-swappable-modules">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Professional Projects · CSM - Connector for Swappable Modules</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Professional Projects</div>
+  <h2 class="proj-title">CSM - Connector for Swappable Modules</h2>
+  <div class="proj-company">XENO EV</div>
+  <p class="proj-desc">Electro-mechanical docking connector developed for modular electric vehicles, allowing headlights, displays, and sensory modules to be hot-swapped in seconds. Incorporates spring-loaded high-current electrical contacts, weatherproofing seals, and a self-aligning cam latch mechanism validated under high-stress FEA simulation.</p>
+  <div class="tags-wrap"><a class="tag tag--link" href="https://samudrajs.github.io/Portfolio-Website/#professional-projects">Working Demo &#8599;</a></div><div class="tags-wrap"><span class="tag">Mechanism Design</span><span class="tag">FEA Static Structural</span><span class="tag">Embedded Systems</span><span class="tag">Automotive Connectors</span><span class="tag">DFM</span><span class="tag">SolidWorks</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 97.35mm;">  <div class="tile__frame" style="height: 54.78mm;">    <img class="tile__img" src="optimized/csm-connector-for-swappable-modules_01.jpg" alt="Modular digital display unit docked on XENO scooter handlebar" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>Modular digital display unit docked on XENO scooter handlebar</figcaption></figure><figure class="tile" style="width: 79.16mm;">  <div class="tile__frame" style="height: 54.78mm;">    <img class="tile__img" src="optimized/csm-connector-for-swappable-modules_02.jpg" alt="Physical prototype of CSM v1" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Physical prototype of CSM v1</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 88.26mm;">  <div class="tile__frame" style="height: 55.14mm;">    <img class="tile__img" src="optimized/csm-connector-for-swappable-modules_03.jpg" alt="CSM v1 CAD exploded view" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>CSM v1 CAD exploded view</figcaption></figure><figure class="tile" style="width: 88.25mm;">  <div class="tile__frame" style="height: 55.14mm;">    <img class="tile__img" src="optimized/csm-connector-for-swappable-modules_04.jpg" alt="Underside CAD view showing USB-C interface and connector pins" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Underside CAD view showing USB-C interface and connector pins</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 68.01mm;">  <div class="tile__frame" style="height: 42.53mm;">    <img class="tile__img" src="optimized/csm-connector-for-swappable-modules_05.jpg" alt="Rendered image of CSM v2" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>Rendered image of CSM v2</figcaption></figure><figure class="tile" style="width: 108.49mm;">  <div class="tile__frame" style="height: 42.53mm;">    <img class="tile__img" src="optimized/csm-connector-for-swappable-modules_06.jpg" alt="Ansys Static Structural total deformation FEA on connector faceplate" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">06</span>Ansys Static Structural total deformation FEA on connector faceplate</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>17 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-dot-matrix-display-for-evs">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Professional Projects · Dot Matrix Display for EVs</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Professional Projects</div>
+  <h2 class="proj-title">Dot Matrix Display for EVs</h2>
+  <div class="proj-company">XENO EV</div>
+  <p class="proj-desc">Custom interactive dot-matrix display system designed for electric vehicles to facilitate vehicle-to-pedestrian (V2P) and vehicle-to-vehicle (V2V) visual messaging. Implemented high-refresh LED driving using the HUB75 protocol, designed custom power regulator circuits, and engineered weather-sealed automotive housings.</p>
+  <div class="tags-wrap"><span class="tag">Embedded Systems</span><span class="tag">HUB75 Protocol</span><span class="tag">PCB Design</span><span class="tag">C/C++</span><span class="tag">Automotive Electronics</span><span class="tag">Enclosure Design</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 182.00mm;">  <div class="tile__frame" style="height: 102.28mm;">    <img class="tile__img" src="optimized/dot-matrix-display-for-evs_01.jpg" alt="XENO Dot matrix display showcased in Milan Design week" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>XENO Dot matrix display showcased in Milan Design week</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 73.11mm;">  <div class="tile__frame" style="height: 41.10mm;">    <img class="tile__img" src="optimized/dot-matrix-display-for-evs_02.jpg" alt="Front cowl concept rendering with animated battery charging graphic" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Front cowl concept rendering with animated battery charging graphic</figcaption></figure><figure class="tile" style="width: 60.62mm;">  <div class="tile__frame" style="height: 41.10mm;">    <img class="tile__img" src="optimized/dot-matrix-display-for-evs_03.jpg" alt="Flexible LED dot-matrix panel displaying illuminated XENO logo" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Flexible LED dot-matrix panel displaying illuminated XENO logo</figcaption></figure><figure class="tile" style="width: 42.27mm;">  <div class="tile__frame" style="height: 41.10mm;">    <img class="tile__img" src="optimized/dot-matrix-display-for-evs_04.jpg" alt="Arduino Mega testing custom graphic patterns on 64x64 RGB LED matrix" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Arduino Mega testing custom graphic patterns on 64x64 RGB LED matrix</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>18 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="cat-personal-projects">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects</span>
+    </header>
+    <div class="page-body">
+      
+<div class="divider-wrap">
+  <div class="divider__num">Section 03</div>
+  <h2 class="divider__title">Personal Projects</h2>
+  <div class="divider__rule"></div>
+  <div class="divider__list"><a class="divider__item" href="#proj-tokipanda">  <span class="divider__item-title">TOKIPANDA</span>  <span class="divider__item-meta">    p.20  </span></a><a class="divider__item" href="#proj-ros2-slam-mapping-robot">  <span class="divider__item-title">ROS2 SLAM Mapping Robot</span>  <span class="divider__item-meta">    p.21  </span></a><a class="divider__item" href="#proj-cad-controller-3d-mouse">  <span class="divider__item-title">CAD Controller (3D Mouse)</span>  <span class="divider__item-meta">    p.22  </span></a><a class="divider__item" href="#proj-programmable-guitar-pedal">  <span class="divider__item-title">Programmable Guitar Pedal</span>  <span class="divider__item-meta">    p.23  </span></a><a class="divider__item" href="#proj-pocket-game-console">  <span class="divider__item-title">Pocket Game Console</span>  <span class="divider__item-meta">    p.24  </span></a><a class="divider__item" href="#proj-lfr-and-robo-soccer-bot">  <span class="divider__item-title">LFR and Robo-soccer bot</span>  <span class="divider__item-meta">    p.25  </span></a><a class="divider__item" href="#proj-modular-air-purifier">  <span class="divider__item-title">Modular Air Purifier</span>  <span class="divider__item-meta">    p.26  </span></a><a class="divider__item" href="#proj-custom-cam-toy">  <span class="divider__item-title">Custom CAM Toy</span>  <span class="divider__item-meta">    p.27  </span></a><a class="divider__item" href="#proj-and-more">  <span class="divider__item-title">And more</span>  <span class="divider__item-meta">    p.28–29  </span></a></div>
+</div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>19 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-tokipanda">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects · TOKIPANDA</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Personal Projects</div>
+  <h2 class="proj-title">TOKIPANDA</h2>
+  <div class="proj-company">Kidvive</div>
+  <p class="proj-desc">An AI-powered companion toy powered by dual ESP32-S3 microcontrollers running embedded speech processing and LLM-driven conversational agents. Designed the custom system-on-chip PCB layout in KiCad, high-efficiency power regulation, camera and audio codecs, and compact differential mobile drive base.</p>
+  <div class="tags-wrap"><span class="tag">Embedded Systems</span><span class="tag">ESP32-S3</span><span class="tag">PCB Design (KiCad)</span><span class="tag">Edge AI &amp; Audio</span><span class="tag">Mobile Robotics</span><span class="tag">DFM</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 83.82mm;">  <div class="tile__frame" style="height: 54.25mm;">    <img class="tile__img" src="optimized/tokipanda_01.jpg" alt="Two-layer PCB routing layout showing top and bottom copper traces" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>Two-layer PCB routing layout showing top and bottom copper traces</figcaption></figure><figure class="tile" style="width: 95.18mm;">  <div class="tile__frame" style="height: 54.25mm;">    <img class="tile__img" src="optimized/tokipanda_02.jpg" alt="Complete electronic system schematic with ESP32, audio, and motor drive" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Complete electronic system schematic with ESP32, audio, and motor drive</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 40.60mm;">  <div class="tile__frame" style="height: 31.97mm;">    <img class="tile__img" src="optimized/tokipanda_03.jpg" alt="LLM generated visual of the designed PCB" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>LLM generated visual of the designed PCB</figcaption></figure><figure class="tile" style="width: 43.43mm;">  <div class="tile__frame" style="height: 31.97mm;">    <img class="tile__img" src="optimized/tokipanda_04.jpg" alt="3D PCB rendering with female header sockets and passive components" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>3D PCB rendering with female header sockets and passive components</figcaption></figure><figure class="tile" style="width: 42.04mm;">  <div class="tile__frame" style="height: 31.97mm;">    <img class="tile__img" src="optimized/tokipanda_05.jpg" alt="3D PCB render of daughterboard with resistor array and microphone headers" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>3D PCB render of daughterboard with resistor array and microphone headers</figcaption></figure><figure class="tile" style="width: 46.93mm;">  <div class="tile__frame" style="height: 31.97mm;">    <img class="tile__img" src="optimized/tokipanda_06.jpg" alt="Upgraded PCB revision 3D render with ESP32-S3 CAM and dual buck converters" />      </div>  <figcaption class="tile__caption"><span class="tile__num">06</span>Upgraded PCB revision 3D render with ESP32-S3 CAM and dual buck converters</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>20 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-ros2-slam-mapping-robot">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects · ROS2 SLAM Mapping Robot</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Personal Projects</div>
+  <h2 class="proj-title">ROS2 SLAM Mapping Robot</h2>
+  <div class="proj-company">Independent</div>
+  <p class="proj-desc">Differential-drive autonomous mapping robot built on ROS2 (Jazzy) and Raspberry Pi. Utilizes an RPLidar A1 laser scanner to generate real-time 2D occupancy grid maps via Cartographer/SLAM Toolbox. Fully modeled and simulated in Gazebo with teleoperation and live laser scan point-cloud visualization in RViz2.</p>
+  <div class="tags-wrap"><a class="tag tag--link" href="https://samudrajs.github.io/Portfolio-Website/#personal-projects">Working Demo &#8599;</a></div><div class="tags-wrap"><span class="tag">ROS2 (Jazzy)</span><span class="tag">SLAM &amp; Navigation</span><span class="tag">RPLidar A1</span><span class="tag">Gazebo &amp; RViz2</span><span class="tag">Raspberry Pi</span><span class="tag">Python &amp; C++</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 104.80mm;">  <div class="tile__frame" style="height: 58.95mm;">    <img class="tile__img" src="optimized/ros2-slam-mapping-robot_01.jpg" alt="ROS2 based LIDAR SLAM differential drive robot" />    <span class="tile__badge">&#9654; DEMO</span>  </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>ROS2 based LIDAR SLAM differential drive robot</figcaption></figure><figure class="tile" style="width: 74.20mm;">  <div class="tile__frame" style="height: 58.95mm;">    <img class="tile__img" src="optimized/ros2-slam-mapping-robot_02.jpg" alt="Detailed internal packaging CAD model showing controllers, sensors, and power module" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Detailed internal packaging CAD model showing controllers, sensors, and power module</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 32.12mm;">  <div class="tile__frame" style="height: 32.12mm;">    <img class="tile__img" src="optimized/ros2-slam-mapping-robot_03.jpg" alt="Simplified geometric URDF link model for simulation" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Simplified geometric URDF link model for simulation</figcaption></figure><figure class="tile" style="width: 41.14mm;">  <div class="tile__frame" style="height: 32.12mm;">    <img class="tile__img" src="optimized/ros2-slam-mapping-robot_04.jpg" alt="Lateral view showing motor driver connections and power wiring harness" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Lateral view showing motor driver connections and power wiring harness</figcaption></figure><figure class="tile" style="width: 42.67mm;">  <div class="tile__frame" style="height: 32.12mm;">    <img class="tile__img" src="optimized/ros2-slam-mapping-robot_05.jpg" alt="Autonomous mapping trial inside transparent test enclosure" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>Autonomous mapping trial inside transparent test enclosure</figcaption></figure><figure class="tile" style="width: 57.08mm;">  <div class="tile__frame" style="height: 32.12mm;">    <img class="tile__img" src="optimized/ros2-slam-mapping-robot_06.jpg" alt="RViz2 live occupancy grid map and laser scan during enclosure mapping" />      </div>  <figcaption class="tile__caption"><span class="tile__num">06</span>RViz2 live occupancy grid map and laser scan during enclosure mapping</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>21 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-cad-controller-3d-mouse">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects · CAD Controller (3D Mouse)</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Personal Projects</div>
+  <h2 class="proj-title">CAD Controller (3D Mouse)</h2>
+  <div class="proj-company">Independent</div>
+  <p class="proj-desc">Custom 6-DOF navigation controller designed to streamline 3D viewport navigation in CAD suites such as Autodesk Fusion and SolidWorks. Driven by an RP2040 microcontroller with custom analog joystick sensor filtering, ergonomic 3D printed palm rest, and native USB HID interface.</p>
+  <div class="tags-wrap"><span class="tag">RP2040</span><span class="tag">USB HID</span><span class="tag">Ergonomic CAD Design</span><span class="tag">3D Printing</span><span class="tag">Embedded C</span><span class="tag">Hardware Prototyping</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 181.05mm;">  <div class="tile__frame" style="height: 107.42mm;">    <img class="tile__img" src="optimized/cad-controller-3d-mouse_01.jpg" alt="Workbench view of 3D-printed prototype housing and internal wiring" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>Workbench view of 3D-printed prototype housing and internal wiring</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 89.02mm;">  <div class="tile__frame" style="height: 52.88mm;">    <img class="tile__img" src="optimized/cad-controller-3d-mouse_02.jpg" alt="Perspective render of minimalist controller body on dark backdrop" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Perspective render of minimalist controller body on dark backdrop</figcaption></figure><figure class="tile" style="width: 89.04mm;">  <div class="tile__frame" style="height: 52.88mm;">    <img class="tile__img" src="optimized/cad-controller-3d-mouse_03.jpg" alt="CAD wireframe view of the CAD controller" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>CAD wireframe view of the CAD controller</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>22 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-programmable-guitar-pedal">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects · Programmable Guitar Pedal</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land proj-land--topband">
+<div class="proj-info proj-info--band">
+  <div class="proj-kicker">Personal Projects</div>
+  <div class="proj-head">
+    <h2 class="proj-title">Programmable Guitar Pedal</h2>
+    <div class="proj-company">Independent</div>
+  </div>
+  <p class="proj-desc">Digital programmable guitar multi-effects pedal engineered around the Raspberry Pi RP2040 and an SGTL5000 stereo audio codec. Includes TL072 low-noise operational amplifier input conditioning, 24-bit audio ADC/DAC processing, programmable DSP effects algorithms, and custom PCB layout in KiCad.</p>
+  <div class="tags-wrap"><span class="tag">Audio DSP</span><span class="tag">RP2040</span><span class="tag">SGTL5000 Codec</span><span class="tag">Analog Circuit Design</span><span class="tag">PCB Design (KiCad)</span><span class="tag">Embedded C++</span></div>
+</div>
+<div class="collage-box" style="width: 273.00mm; height: 120.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 272.78mm;">  <div class="tile__frame" style="height: 115.15mm;">    <img class="tile__img" src="optimized/programmable-guitar-pedal_01.jpg" alt="RP2040 programmable DSP guitar pedal circuit schematic with SGTL5000 audio codec" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>RP2040 programmable DSP guitar pedal circuit schematic with SGTL5000 audio codec</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>23 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-pocket-game-console">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects · Pocket Game Console</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Personal Projects</div>
+  <h2 class="proj-title">Pocket Game Console</h2>
+  <div class="proj-company">Independent</div>
+  <p class="proj-desc">Compact handheld retro game console featuring an I2C OLED graphical screen, tactile four-button direction pad, action buttons, and buzzer audio. Powered by an embedded ATmega micro-architecture with custom-coded sprite rendering engines and games written in Arduino C/C++.</p>
+  <div class="tags-wrap"><span class="tag">Embedded C/C++</span><span class="tag">Arduino</span><span class="tag">Game Programming</span><span class="tag">OLED Display</span><span class="tag">PCB Prototyping</span><span class="tag">3D Printing</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 172.80mm;">  <div class="tile__frame" style="height: 105.29mm;">    <img class="tile__img" src="optimized/pocket-game-console_01.jpg" alt="Custom startup splash screen on narrow OLED display" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>Custom startup splash screen on narrow OLED display</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 86.13mm;">  <div class="tile__frame" style="height: 55.01mm;">    <img class="tile__img" src="optimized/pocket-game-console_02.jpg" alt="Benchtop testing of paddle controls and display refresh rate" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Benchtop testing of paddle controls and display refresh rate</figcaption></figure><figure class="tile" style="width: 83.82mm;">  <div class="tile__frame" style="height: 55.01mm;">    <img class="tile__img" src="optimized/pocket-game-console_03.jpg" alt="Pong ball animation and boundary collision rendering on OLED" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Pong ball animation and boundary collision rendering on OLED</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>24 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-lfr-and-robo-soccer-bot">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects · LFR and Robo-soccer bot</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Personal Projects</div>
+  <h2 class="proj-title">LFR and Robo-soccer bot</h2>
+  <div class="proj-company">Robotics Club · University of Dhaka</div>
+  <p class="proj-desc">Autonomous high-speed line following robot equipped with a high-density infrared phototransistor array, custom PID steering algorithm, and low-center-of-gravity chassis. Tuned for rapid trajectory corrections and stable intersection traversal on complex competitive tracks.</p>
+  <div class="tags-wrap"><span class="tag">PID Control</span><span class="tag">IR Sensor Arrays</span><span class="tag">Motor Drivers</span><span class="tag">Embedded C</span><span class="tag">Rapid Prototyping</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 99.89mm;">  <div class="tile__frame" style="height: 59.33mm;">    <img class="tile__img" src="optimized/lfr-and-robo-soccer-bot_01.jpg" alt="Assembled line follower robot" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>Assembled line follower robot</figcaption></figure><figure class="tile" style="width: 79.11mm;">  <div class="tile__frame" style="height: 59.33mm;">    <img class="tile__img" src="optimized/lfr-and-robo-soccer-bot_02.jpg" alt="Fabricated aluminum sheet-metal rolling chassis with four-wheel drive" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Fabricated aluminum sheet-metal rolling chassis with four-wheel drive</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 52.07mm;">  <div class="tile__frame" style="height: 39.05mm;">    <img class="tile__img" src="optimized/lfr-and-robo-soccer-bot_03.jpg" alt="Assembled line follower robot on workbench connected to LiPo balance charger" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Assembled line follower robot on workbench connected to LiPo balance charger</figcaption></figure><figure class="tile" style="width: 29.29mm;">  <div class="tile__frame" style="height: 39.05mm;">    <img class="tile__img" src="optimized/lfr-and-robo-soccer-bot_04.jpg" alt="Angle grinder and aluminum sheet stock cut for custom chassis plates" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Angle grinder and aluminum sheet stock cut for custom chassis plates</figcaption></figure><figure class="tile" style="width: 52.07mm;">  <div class="tile__frame" style="height: 39.05mm;">    <img class="tile__img" src="optimized/lfr-and-robo-soccer-bot_05.jpg" alt="Electronics bay with Arduino Uno, Bluetooth module, and motor controller" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>Electronics bay with Arduino Uno, Bluetooth module, and motor controller</figcaption></figure><figure class="tile" style="width: 39.58mm;">  <div class="tile__frame" style="height: 39.05mm;">    <img class="tile__img" src="optimized/lfr-and-robo-soccer-bot_06.jpg" alt="Underside multi-channel infrared sensor array and wheel mounting detail" />      </div>  <figcaption class="tile__caption"><span class="tile__num">06</span>Underside multi-channel infrared sensor array and wheel mounting detail</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>25 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-modular-air-purifier">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects · Modular Air Purifier</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Personal Projects</div>
+  <h2 class="proj-title">Modular Air Purifier</h2>
+  <div class="proj-company">ARTHROTOS</div>
+  <p class="proj-desc">BAYU is a compact modular air purifier designed for modern workspaces and domestic environments. Features multi-stage filtration with true HEPA and activated carbon cartridges, an optimized centrifugal impeller duct for low-noise high-CFM airflow, and magnetic snap-fit filter interchangeability.</p>
+  <div class="tags-wrap"><span class="tag">Product Design</span><span class="tag">CFD Airflow Analysis</span><span class="tag">Industrial Design</span><span class="tag">Autodesk Fusion</span><span class="tag">DFM / DFA</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 182.00mm;">  <div class="tile__frame" style="height: 108.11mm;">    <img class="tile__img" src="optimized/modular-air-purifier_01.jpg" alt="3D printed prototype of a module of the air purifier" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>3D printed prototype of a module of the air purifier</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 68.80mm;">  <div class="tile__frame" style="height: 40.87mm;">    <img class="tile__img" src="optimized/modular-air-purifier_02.jpg" alt="Stacked modular purifier assembly render showing intake modules and control interface" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Stacked modular purifier assembly render showing intake modules and control interface</figcaption></figure><figure class="tile" style="width: 58.89mm;">  <div class="tile__frame" style="height: 40.87mm;">    <img class="tile__img" src="optimized/modular-air-purifier_03.jpg" alt="3D printing the modular purifier housing on Creality K1 Max print bed" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>3D printing the modular purifier housing on Creality K1 Max print bed</figcaption></figure><figure class="tile" style="width: 48.31mm;">  <div class="tile__frame" style="height: 40.87mm;">    <img class="tile__img" src="optimized/modular-air-purifier_04.jpg" alt="Two modules stacked on top of each other" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Two modules stacked on top of each other</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>26 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-custom-cam-toy">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects · Custom CAM Toy</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Personal Projects</div>
+  <h2 class="proj-title">Custom CAM Toy</h2>
+  <div class="proj-company">Independent</div>
+  <p class="proj-desc">Mechanical kinematic automaton exploring rotary-to-linear and reciprocating motion translation. Uses custom-profiled eccentric cams and spring-loaded followers to animate multi-degree-of-freedom character motion from a single hand crank input.</p>
+  <div class="tags-wrap"><span class="tag">Cam &amp; Follower Design</span><span class="tag">Kinematics</span><span class="tag">Mechanism Modeling</span><span class="tag">3D Printing</span><span class="tag">Mechanical Automata</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 102.15mm;">  <div class="tile__frame" style="height: 76.85mm;">    <img class="tile__img" src="optimized/custom-cam-toy_01.jpg" alt="3D printing the box components and character linkage on printer bed" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>3D printing the box components and character linkage on printer bed</figcaption></figure><figure class="tile" style="width: 76.85mm;">  <div class="tile__frame" style="height: 76.85mm;">    <img class="tile__img" src="optimized/custom-cam-toy_02.jpg" alt="Animated mechanical pop-up character box CAD assembly model" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Animated mechanical pop-up character box CAD assembly model</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 93.55mm;">  <div class="tile__frame" style="height: 70.38mm;">    <img class="tile__img" src="optimized/custom-cam-toy_03.jpg" alt="Assembled 3D-printed automaton prototype with character emerging from box" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>Assembled 3D-printed automaton prototype with character emerging from box</figcaption></figure><figure class="tile" style="width: 85.45mm;">  <div class="tile__frame" style="height: 70.38mm;">    <img class="tile__img" src="optimized/custom-cam-toy_04.jpg" alt="CAD section view revealing internal solenoid, microswitch, and pop-up linkage" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>CAD section view revealing internal solenoid, microswitch, and pop-up linkage</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>27 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-and-more">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects · And more</span>
+    </header>
+    <div class="page-body">
+      <div class="proj-land">
+<div class="proj-info">
+  <div class="proj-kicker">Personal Projects (1/2)</div>
+  <h2 class="proj-title">And more</h2>
+  <div class="proj-company">Personal &amp; Academic</div>
+  <p class="proj-desc">A chronological collection of rapid prototyping explorations, mechanical fixtures, electromechanical tests, and fabrication experiments developed across personal and academic workshops.</p>
+  <div class="tags-wrap"><span class="tag">Rapid Prototyping</span><span class="tag">Fabrication</span><span class="tag">3D Printing</span><span class="tag">Soldering</span><span class="tag">Mechanism Testing</span></div>
+</div>
+<div class="collage-box" style="width: 182.00mm; height: 173.00mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 90.98mm;">  <div class="tile__frame" style="height: 66.01mm;">    <img class="tile__img" src="optimized/and-more_01.jpg" alt="Track-mounted robotic deep tissue massager carriage with dual rotating node heads" />      </div>  <figcaption class="tile__caption"><span class="tile__num">01</span>Track-mounted robotic deep tissue massager carriage with dual rotating node heads</figcaption></figure><figure class="tile" style="width: 88.02mm;">  <div class="tile__frame" style="height: 66.01mm;">    <img class="tile__img" src="optimized/and-more_02.jpg" alt="Breadboard circuit setup with AT89C51 microcontroller and Arduino Mega interface" />      </div>  <figcaption class="tile__caption"><span class="tile__num">02</span>Breadboard circuit setup with AT89C51 microcontroller and Arduino Mega interface</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 88.93mm;">  <div class="tile__frame" style="height: 66.70mm;">    <img class="tile__img" src="optimized/and-more_03.jpg" alt="DJI RoboMaster S1 omnidirectional ground robot platform" />      </div>  <figcaption class="tile__caption"><span class="tile__num">03</span>DJI RoboMaster S1 omnidirectional ground robot platform</figcaption></figure><figure class="tile" style="width: 90.07mm;">  <div class="tile__frame" style="height: 66.70mm;">    <img class="tile__img" src="optimized/and-more_04.jpg" alt="Omnidirectional four-wheel Mecanum robot indoor driving trial" />      </div>  <figcaption class="tile__caption"><span class="tile__num">04</span>Omnidirectional four-wheel Mecanum robot indoor driving trial</figcaption></figure></div></div></div></div>
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>28 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="proj-and-more-2">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Personal Projects · And more (2/2)</span>
+    </header>
+    <div class="page-body">
+      
+<div class="proj-cont-head">
+  <h2 class="proj-cont-head__title">And more <span style="color:var(--text-faint); font-size:9pt;">&mdash; Visual Documentation (2/2)</span></h2>
+  <span class="proj-cont-head__sub">Personal &amp; Academic</span>
+</div>
+<div class="collage-box" style="width: 273.00mm; height: 160.50mm;">  <div class="collage-rows"><div class="collage-row"><figure class="tile" style="width: 38.16mm;">  <div class="tile__frame" style="height: 50.87mm;">    <img class="tile__img" src="optimized/and-more_05.jpg" alt="Eighteen-servo hexapod walking robot with SSC-32 motion controller" />      </div>  <figcaption class="tile__caption"><span class="tile__num">05</span>Eighteen-servo hexapod walking robot with SSC-32 motion controller</figcaption></figure><figure class="tile" style="width: 90.42mm;">  <div class="tile__frame" style="height: 50.87mm;">    <img class="tile__img" src="optimized/and-more_06.jpg" alt="Mars Rover CAD assembly with articulated robotic arm and rocker-bogie suspension" />      </div>  <figcaption class="tile__caption"><span class="tile__num">06</span>Mars Rover CAD assembly with articulated robotic arm and rocker-bogie suspension</figcaption></figure><figure class="tile" style="width: 67.59mm;">  <div class="tile__frame" style="height: 50.87mm;">    <img class="tile__img" src="optimized/and-more_07.jpg" alt="Custom perfboard infrared obstacle detector and line tracker sensor modules" />      </div>  <figcaption class="tile__caption"><span class="tile__num">07</span>Custom perfboard infrared obstacle detector and line tracker sensor modules</figcaption></figure><figure class="tile" style="width: 67.83mm;">  <div class="tile__frame" style="height: 50.87mm;">    <img class="tile__img" src="optimized/and-more_08.jpg" alt="Six-DOF robotic arm with camera gripper powered by NVIDIA Jetson Nano" />      </div>  <figcaption class="tile__caption"><span class="tile__num">08</span>Six-DOF robotic arm with camera gripper powered by NVIDIA Jetson Nano</figcaption></figure></div><div class="collage-row"><figure class="tile" style="width: 56.77mm;">  <div class="tile__frame" style="height: 75.70mm;">    <img class="tile__img" src="optimized/and-more_09.jpg" alt="Niryo Ned six-axis collaborative robotic arm test bench" />      </div>  <figcaption class="tile__caption"><span class="tile__num">09</span>Niryo Ned six-axis collaborative robotic arm test bench</figcaption></figure><figure class="tile" style="width: 134.53mm;">  <div class="tile__frame" style="height: 75.70mm;">    <img class="tile__img" src="optimized/and-more_10.jpg" alt="Comparative design study of 3D-printable compliant airless rover wheels" />      </div>  <figcaption class="tile__caption"><span class="tile__num">10</span>Comparative design study of 3D-printable compliant airless rover wheels</figcaption></figure><figure class="tile" style="width: 75.70mm;">  <div class="tile__frame" style="height: 75.70mm;">    <img class="tile__img" src="optimized/and-more_11.jpg" alt="Dharapat Bangla-script pocket calculator product design render" />      </div>  <figcaption class="tile__caption"><span class="tile__num">11</span>Dharapat Bangla-script pocket calculator product design render</figcaption></figure></div></div></div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>29 / 30</span>
+    </footer>
+  </div>
+</section>
+
+<section class="page" id="contact">
+  <div class="page__inner">
+    <header class="run-head">
+      <span class="run-head__brand">Samudra Jit Saha</span>
+      <span>Contact</span>
+    </header>
+    <div class="page-body">
+      
+<div class="contact-wrap">
+  <p class="contact-label">Get in Touch</p>
+  <a class="contact-email" href="mailto:samudragm404@gmail.com">samudragm404@gmail.com</a>
+  <div class="contact-socials">
+    <a class="social-btn" href="mailto:samudragm404@gmail.com">Email &#8599;</a>
+    <a class="social-btn" href="https://samudrajs.github.io/Portfolio-Website/">Web Portfolio &#8599;</a>
+    <a class="social-btn" href="https://www.linkedin.com/in/samudra-jit-saha-406836277/">LinkedIn &#8599;</a>
+    <a class="social-btn" href="https://www.instagram.com/samudrajs/">Instagram (@samudrajs) &#8599;</a>
+  </div>
+  <p class="contact-note">
+    Interactive motion demos (12 animated field trials and FEA/CFD simulations) and full-resolution galleries are available on the live web portfolio.
+  </p>
+  <p class="contact-credit">&copy; 2026 Samudra Jit Saha</p>
+</div>
+
+    </div>
+    <footer class="run-foot">
+      <a class="run-foot__link" href="https://samudrajs.github.io/Portfolio-Website/">samudrajs.github.io/Portfolio-Website</a>
+      <span>30 / 30</span>
+    </footer>
+  </div>
+</section>
+
+</body>
+</html>
